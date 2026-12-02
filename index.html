@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padel Sport Center</title>
+
+    <!-- Menghubungkan file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER DAN NAVIGASI -->
+    <header>
+        <div class="brand">
+            PADEL
+            <span>SPORT CENTER</span>
+        </div>
+
+        <nav class="nav" id="topNav">
+            <button onclick="showPage('home')">Beranda</button>
+            <button onclick="showPage('booking')">Reservasi</button>
+            <button onclick="showPage('mybookings')">Reservasi Saya</button>
+            <button onclick="logout()">Keluar</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HALAMAN LOGIN DAN REGISTER -->
+        <section id="authView">
+            <div class="auth-logo">
+                <div class="brand">
+                    PADEL
+                    <span style="color:#d9b86c">SPORT CENTER</span>
+                </div>
+                <p class="muted">Reservasi lapangan lebih mudah.</p>
+            </div>
+
+            <div class="auth-card">
+                <div class="tabs">
+                    <button class="active" id="loginTab" onclick="setAuthMode('login')">
+                        Login
+                    </button>
+
+                    <button id="registerTab" onclick="setAuthMode('register')">
+                        Daftar
+                    </button>
+                </div>
+
+                <h2 id="authTitle">Selamat datang!</h2>
+                <p class="muted" id="authDesc">Masuk ke akun untuk melanjutkan.</p>
+
+                <form id="authForm">
+                    <div class="field" id="nameField" style="display:none">
+                        <label>Nama lengkap</label>
+                        <input id="authName" autocomplete="name" placeholder="Nama kamu">
+                    </div>
+
+                    <div class="field">
+                        <label>Email</label>
+                        <input type="email" id="authEmail" placeholder="nama@email.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Password</label>
+                        <input type="password" id="authPassword" minlength="4"
+                               placeholder="Minimal 4 karakter" required>
+                    </div>
+
+                    <button type="submit" id="authSubmit" style="width:100%">
+                        Login
+                    </button>
+                </form>
+
+                <div class="notice" style="margin-top:16px">
+                    Mode demo untuk mencoba peran berbeda. Data hanya disimpan di browser ini.
+                </div>
+
+                <div class="actions">
+                    <button class="secondary" onclick="demoLogin('customer')">
+                        Demo Pelanggan
+                    </button>
+                    <button class="secondary" onclick="demoLogin('admin')">
+                        Demo Admin
+                    </button>
+                    <button class="secondary" onclick="demoLogin('coach')">
+                        Demo Coach
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- APLIKASI UTAMA -->
+        <section class="hidden" id="appView">
+
+            <!-- HALAMAN BERANDA -->
+            <div id="page-home">
+                <div class="hero">
+                    <div>
+                        <div class="eyebrow">Play • Train • Connect</div>
+
+                        <h1>Temukan permainan padel kamu berikutnya.</h1>
+
+                        <p>
+                            Lihat pilihan lapangan, cek jadwal, pilih coach,
+                            dan lakukan reservasi dalam satu tempat.
+                        </p>
+
+                        <div class="actions">
+                            <button class="gold" onclick="showPage('booking')">
+                                Reservasi Sekarang
+                            </button>
+
+                            <button class="secondary" onclick="showPage('mybookings')">
+                                Lihat Reservasi
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-art">
+                        <div class="court-illustration"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-head">
+                        <div>
+                            <div class="eyebrow">Pilihan lapangan</div>
+                            <h2>Lapangan</h2>
+
+                            <p class="muted">
+                                Lihat pilihan lapangan yang tersedia di Padel Sport Center.
+                            </p>
+                        </div>
+
+                        <span class="muted small">Harga per jam</span>
+                    </div>
+
+                    <div class="grid" id="courtCards"></div>
+                </div>
+
+                <div class="section">
+                    <div class="notice">
+                        Pembayaran pada prototype ini hanya simulasi.
+                        Tidak ada uang yang ditransfer dan tidak terhubung dengan payment gateway.
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- HALAMAN RESERVASI -->
+            <div class="hidden" id="page-booking">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Pesan jadwal</div>
+                        <h2>Reservasi Lapangan</h2>
+
+                        <p class="muted">
+                            Pilih lapangan, tanggal, waktu, dan layanan tambahan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="booking-picker">
+
+                    <!-- PILIH TANGGAL -->
+                    <div class="booking-panel">
+                        <div class="booking-calendar-head">
+                            <h3 style="margin:0">Pilih tanggal</h3>
+
+                            <div class="actions">
+                                <button class="secondary" onclick="shiftBookingMonth(-1)" type="button">
+                                    ‹
+                                </button>
+
+                                <strong id="bookingMonthLabel"></strong>
+
+                                <button class="secondary" onclick="shiftBookingMonth(1)" type="button">
+                                    ›
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-grid" id="bookingCalendar"></div>
+                    </div>
+
+
+                    <!-- PILIH LAPANGAN -->
+                    <div class="booking-panel">
+                        <div class="section-head">
+                            <h3 style="margin:0">Lapangan</h3>
+
+                            <span class="muted small">
+                                Pilih lapangan yang ingin dipesan
+                            </span>
+                        </div>
+
+                        <div class="court-choice-row" id="bookingCourtChoices"></div>
+                    </div>
+
+
+                    <!-- PILIH WAKTU -->
+                    <div class="booking-panel">
+                        <div class="section-head">
+                            <div>
+                                <h3 style="margin:0">Waktu</h3>
+
+                                <p class="muted small" style="margin:4px 0 0">
+                                    Pilih satu atau beberapa jam yang berurutan.
+                                    Setiap slot yang dipilih menambah durasi 1 jam.
+                                </p>
+                            </div>
+
+                            <span class="muted small">Harga per jam</span>
+                        </div>
+
+                        <div class="time-slots" id="bookingTimeSlots"></div>
+                    </div>
+
+
+                    <!-- LAYANAN TAMBAHAN -->
+                    <div class="booking-panel">
+                        <h3>Layanan tambahan</h3>
+
+                        <form id="bookingForm">
+                            <div class="formgrid">
+                                <div class="field">
+                                    <label>Coach (opsional)</label>
+
+                                    <select id="coachSelect">
+                                        <option value="">Tanpa coach</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label>Paket latihan (opsional)</label>
+
+                                <select id="packageSelect">
+                                    <option value="">Tanpa paket</option>
+                                </select>
+                            </div>
+
+                            <!-- INPUT TERSEMBUNYI -->
+                            <div class="booking-hidden-selects">
+                                <select id="courtSelect" aria-hidden="true" tabindex="-1"></select>
+                                <input type="date" id="bookDate" aria-hidden="true" tabindex="-1">
+                                <select id="bookTime" aria-hidden="true" tabindex="-1"></select>
+                            </div>
+
+                            <div class="booking-totalbar">
+                                <div>
+                                    <span class="muted small">Estimasi total</span>
+
+                                    <div class="muted" id="bookingSummary">
+                                        Pilih detail reservasi untuk melihat estimasi biaya.
+                                    </div>
+                                </div>
+
+                                <div class="actions">
+                                    <button class="secondary" onclick="showPage('home')" type="button">
+                                        Kembali
+                                    </button>
+
+                                    <button type="submit">
+                                        Lanjut ke Pembayaran
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="notice hidden" id="bookingMessage" style="margin-top:14px"></div>
+
+                        <p class="small muted">
+                            Slot yang sudah dipesan akan otomatis dinonaktifkan
+                            agar tidak terjadi double booking.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- HALAMAN PEMBAYARAN -->
+            <div class="hidden" id="page-payment">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Langkah terakhir</div>
+                        <h2>Pembayaran (Simulasi)</h2>
+
+                        <p class="muted">
+                            Pilih metode pembayaran untuk menyelesaikan demo reservasi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="layout">
+
+                    <div class="card">
+                        <h3>Metode pembayaran</h3>
+
+                        <form id="paymentForm">
+                            <div class="field">
+                                <label>Pilih metode</label>
+
+                                <select id="paymentMethod" required>
+                                    <option value="QRIS">QRIS</option>
+                                    <option value="Transfer Bank">Transfer Bank</option>
+                                    <option value="E-Wallet">E-Wallet</option>
+                                </select>
+                            </div>
+
+                            <div class="notice">
+                                Ini hanya simulasi untuk kebutuhan demonstrasi.
+                                Tidak ada transaksi atau pembayaran nyata.
+                            </div>
+
+                            <div class="actions">
+                                <button type="submit">Konfirmasi Pembayaran Demo</button>
+
+                                <button class="secondary" onclick="showPage('booking')" type="button">
+                                    Kembali
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Ringkasan pesanan</h3>
+                        <div id="paymentSummary"></div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- HALAMAN RESERVASI SAYA -->
+            <div class="hidden" id="page-mybookings">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Aktivitas akun</div>
+                        <h2>Reservasi Saya</h2>
+
+                        <p class="muted">
+                            Lihat status reservasi dan pembayaran.
+                        </p>
+                    </div>
+
+                    <button class="secondary" onclick="showPage('booking')">
+                        + Reservasi Baru
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Tanggal &amp; Waktu</th>
+                                    <th>Lapangan</th>
+                                    <th>Coach/Paket</th>
+                                    <th>Total</th>
+                                    <th>Pembayaran</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="myBookingRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- HALAMAN ADMIN -->
+            <div class="hidden" id="page-admin">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Panel pengelola</div>
+                        <h2>Dashboard Admin</h2>
+
+                        <p class="muted">
+                            Pantau reservasi dan status pembayaran demo.
+                        </p>
+                    </div>
+
+                    <button class="secondary" onclick="backToLogin()">
+                        ← Kembali
+                    </button>
+                </div>
+
+                <div class="statrow" id="adminStats"></div>
+
+                <!-- KALENDER KETERSEDIAAN LAPANGAN -->
+                <div class="section card">
+                    <h3>Kalender ketersediaan lapangan</h3>
+
+                    <p class="muted small">
+                        Kalender ini menggunakan data reservasi yang sama dengan halaman pelanggan.
+                        Pilih lapangan dan tanggal untuk melihat slot yang tersedia.
+                    </p>
+
+                    <div class="formgrid">
+                        <div class="field">
+                            <label>Lapangan</label>
+                            <select id="adminCalendarCourt"></select>
+                        </div>
+
+                        <div class="field">
+                            <label>Tanggal</label>
+                            <input type="date" id="adminCalendarDate">
+                        </div>
+                    </div>
+
+                    <div class="booking-panel">
+                        <div class="booking-calendar-head">
+                            <button class="secondary" onclick="shiftAdminMonth(-1)" type="button">
+                                ‹
+                            </button>
+
+                            <strong id="adminMonthLabel"></strong>
+
+                            <button class="secondary" onclick="shiftAdminMonth(1)" type="button">
+                                ›
+                            </button>
+                        </div>
+
+                        <div class="calendar-grid" id="adminCalendar"></div>
+                    </div>
+
+                    <h4>Slot waktu (07.00–22.00)</h4>
+                    <div class="time-slots" id="adminTimeSlots"></div>
+                </div>
+
+
+                <!-- DAFTAR RESERVASI ADMIN -->
+                <div class="section card">
+                    <h3>Daftar reservasi</h3>
+
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Pelanggan</th>
+                                    <th>Tanggal/Waktu</th>
+                                    <th>Lapangan</th>
+                                    <th>Total</th>
+                                    <th>Pembayaran</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="adminBookingRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <!-- DATA LAPANGAN DAN HARGA -->
+                <div class="section card">
+                    <h3>Data lapangan dan harga</h3>
+
+                    <p class="muted small">
+                        Ubah harga sewa per jam, lalu simpan.
+                        Harga baru akan digunakan pada reservasi berikutnya.
+                    </p>
+
+                    <div id="adminCourtRows"></div>
+                </div>
+            </div>
+
+
+            <!-- HALAMAN COACH -->
+            <div class="hidden" id="page-coach">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Panel coach</div>
+                        <h2>Jadwal Coach</h2>
+
+                        <p class="muted">
+                            Lihat jadwal coaching yang tercatat pada demo.
+                        </p>
+                    </div>
+
+                    <button class="secondary" onclick="backToLogin()">
+                        ← Kembali
+                    </button>
+                </div>
+
+
+                <!-- KALENDER JADWAL COACH -->
+                <div class="card section">
+                    <h3>Kalender Jadwal Coach</h3>
+
+                    <p class="muted small">
+                        Kalender ini terhubung dengan reservasi pelanggan.
+                        Pilih tanggal untuk melihat jadwal dengan status
+                        <b>Booked</b> atau <b>Canceled</b>.
+                    </p>
+
+                    <div class="booking-calendar-head">
+                        <button class="secondary" onclick="shiftCoachMonth(-1)" type="button">
+                            ‹
+                        </button>
+
+                        <strong id="coachMonthLabel"></strong>
+
+                        <button class="secondary" onclick="shiftCoachMonth(1)" type="button">
+                            ›
+                        </button>
+                    </div>
+
+                    <div class="calendar-grid" id="coachCalendar"></div>
+
+                    <div class="actions small">
+                        <span class="coach-legend booked-legend">● Booked</span>
+                        <span class="coach-legend canceled-legend">● Canceled</span>
+                    </div>
+
+                    <h4 id="coachDayTitle">Jadwal pada tanggal</h4>
+                    <div class="coach-day-list" id="coachDayBookings"></div>
+                </div>
+
+
+                <!-- SEMUA JADWAL COACHING -->
+                <div class="card">
+                    <h3>Semua Jadwal Coaching</h3>
+
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Pelanggan</th>
+                                    <th>Tanggal/Waktu</th>
+                                    <th>Lapangan</th>
+                                    <th>Paket</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="coachRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <!-- PENGATURAN WAKTU COACH -->
+                <div class="card section">
+                    <h3>Atur waktu tidak tersedia</h3>
+
+                    <p class="muted">
+                        Tambahkan tanggal dan rentang jam saat coach tidak bisa menerima booking.
+                        Jadwal ini otomatis dicek saat pelanggan memilih coach.
+                    </p>
+
+                    <form class="formgrid" id="coachBlockForm">
+                        <div class="field">
+                            <label>Tanggal</label>
+                            <input type="date" id="coachBlockDate" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Jam mulai</label>
+                            <input type="time" id="coachBlockStart"
+                                   min="07:00" max="21:00" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Jam selesai</label>
+                            <input type="time" id="coachBlockEnd"
+                                   min="08:00" max="22:00" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Catatan (opsional)</label>
+                            <input id="coachBlockNote" placeholder="Contoh: urusan pribadi">
+                        </div>
+
+                        <div class="actions">
+                            <button type="submit">Simpan Waktu Tidak Tersedia</button>
+                        </div>
+                    </form>
+
+                    <div class="small" id="coachAvailMsg"></div>
+
+                    <h4>Daftar waktu tidak tersedia</h4>
+
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Waktu</th>
+                                    <th>Catatan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="coachBlockRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Padel Sport Center • Prototype demonstrasi • Data tersimpan lokal di browser
+        </div>
+
+    </main>
+
+    <!-- Menghubungkan file JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
