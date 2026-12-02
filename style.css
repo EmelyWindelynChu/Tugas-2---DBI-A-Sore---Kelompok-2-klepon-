@@ -1,0 +1,752 @@
+
+:root {
+    --green: #174d3b;
+    --green2: #28745a;
+    --cream: #f7f4eb;
+    --gold: #d9b86c;
+    --ink: #20332b;
+    --muted: #6d7b73;
+    --white: #fff;
+    --line: #e5e7df;
+    --red: #a43d36;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-weight: 700;
+    background: var(--green);
+    color: white;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button.secondary {
+    background: #e8eee8;
+    color: var(--green);
+}
+
+button.gold {
+    background: var(--gold);
+    color: #26352b;
+}
+
+button.danger {
+    background: #a43d36;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HEADER DAN NAVIGASI */
+header {
+    background: var(--green);
+    color: white;
+    padding: 18px max(20px, calc((100% - 1120px) / 2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav button {
+    background: transparent;
+    color: white;
+    padding: 8px 10px;
+}
+
+.nav button:hover {
+    background: #ffffff1a;
+}
+
+/* LAYOUT UTAMA */
+main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #174d3b, #28664f);
+    color: white;
+    padding: 34px;
+    border-radius: 22px;
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.1;
+    margin: 10px 0;
+}
+
+.hero p {
+    color: #e4eee8;
+    max-width: 560px;
+}
+
+.hero-art {
+    min-height: 190px;
+    border: 2px solid #ffffff55;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(
+        90deg,
+        #ffffff08 0 25%,
+        transparent 25% 50%
+    ), #ffffff0a;
+}
+
+.court-illustration {
+    width: 85%;
+    height: 145px;
+    border: 3px solid #e7d8a4;
+    border-radius: 5px;
+    position: relative;
+}
+
+.court-illustration:before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    height: 100%;
+    border-left: 2px solid #e7d8a4;
+}
+
+.court-illustration:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 2px solid #e7d8a4;
+}
+
+/* SECTION DAN CARD */
+.section {
+    margin-top: 28px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.section h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 5px 18px #1d38200a;
+}
+
+.card h3 {
+    margin: 5px 0 8px;
+}
+
+.pill {
+    display: inline-block;
+    border-radius: 99px;
+    background: #edf4ed;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 9px;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green);
+    margin: 12px 0;
+}
+
+.court-icon {
+    height: 110px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e4eee2, #f8f3df);
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+}
+
+.court-photo {
+    height: 150px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #d9e8df;
+}
+
+.court-photo svg {
+    display: block;
+}
+
+.court-photo-label {
+    position: absolute;
+    left: 10px;
+    bottom: 9px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #143f31d9;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* FORM DAN INPUT */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.formgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d8ded5;
+    border-radius: 9px;
+    background: white;
+    color: var(--ink);
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+/* TOMBOL DAN PESAN */
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.notice {
+    background: #fff8e5;
+    border: 1px solid #ecdba7;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #62532a;
+    font-size: 13px;
+}
+
+.success {
+    background: #eaf5ec;
+    border-color: #bcdcc2;
+    color: #205c35;
+}
+
+.error {
+    background: #fff0ee;
+    border-color: #e7c2bc;
+    color: #8d2f27;
+}
+
+/* TABEL */
+.tablewrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 11px 9px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+th {
+    background: #f4f6f0;
+    color: #43584b;
+    white-space: nowrap;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+.small {
+    font-size: 12px;
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 25px;
+}
+
+/* LOGIN DAN REGISTER */
+#authView {
+    max-width: 470px;
+    margin: 30px auto;
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.auth-logo .brand {
+    color: var(--green);
+    font-size: 26px;
+}
+
+.auth-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.auth-card h2 {
+    margin-top: 0;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.tabs button {
+    flex: 1;
+}
+
+.tabs .active {
+    background: var(--green);
+}
+
+.tabs button:not(.active) {
+    background: #e8eee8;
+    color: var(--green);
+}
+
+/* DASHBOARD ADMIN */
+.statrow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    padding: 16px;
+    background: #f3f6f0;
+    border-radius: 12px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--green);
+}
+
+.adminlinks {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .hero-art {
+        min-height: 150px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .formgrid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide {
+        grid-column: auto;
+    }
+
+    .statrow {
+        grid-template-columns: 1fr;
+    }
+
+    .nav {
+        width: 100%;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+}
+
+/* KALENDER RESERVASI */
+.booking-picker {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.booking-panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.booking-panel h3 {
+    margin: 0 0 12px;
+}
+
+.booking-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-grid .weekday {
+    font-size: 12px;
+    text-align: center;
+    color: var(--muted);
+    padding: 7px 0;
+    font-weight: 700;
+}
+
+.calendar-day {
+    padding: 10px 0;
+    border-radius: 9px;
+    background: #f4f5f2;
+    color: var(--ink);
+    border: 1px solid transparent;
+}
+
+.calendar-day:disabled {
+    opacity: .28;
+    cursor: not-allowed;
+}
+
+.calendar-day.active {
+    background: #145b9b;
+    color: #fff;
+}
+
+.calendar-day.today {
+    border-color: #145b9b;
+}
+
+/* PILIHAN LAPANGAN */
+.court-choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.court-choice {
+    background: #fff;
+    color: #145b9b;
+    border: 1px dashed #aab8c3;
+    border-radius: 12px;
+    padding: 9px 14px;
+}
+
+.court-choice.active {
+    background: #145b9b;
+    color: #fff;
+    border-color: #145b9b;
+}
+
+/* PILIHAN JAM */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.time-slot {
+    background: #fff;
+    color: #145b9b;
+    border: 1px solid #145b9b;
+    border-radius: 12px;
+    padding: 9px 5px;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 56px;
+}
+
+.time-slot small {
+    display: block;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.time-slot.active {
+    background: #145b9b;
+    color: #fff;
+}
+
+.time-slot.selected {
+    background: #174d3b;
+    color: #fff;
+    border-color: #174d3b;
+}
+
+.price-edit {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.price-edit .field {
+    margin: 0;
+    min-width: 180px;
+    flex: 1;
+}
+
+.time-slot:disabled {
+    background: #eee;
+    color: #aaa;
+    border-color: #eee;
+    cursor: not-allowed;
+    filter: none;
+}
+
+/* RINGKASAN RESERVASI */
+.booking-totalbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.booking-hidden-selects {
+    display: none !important;
+}
+
+/* RESPONSIVE KALENDER */
+@media (max-width: 650px) {
+    .time-slots {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .booking-panel {
+        padding: 14px;
+    }
+
+    .calendar-day {
+        padding: 8px 0;
+    }
+}
+
+/* KALENDER COACH */
+.coach-day {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 5px 0;
+}
+
+.coach-day .day-number {
+    font-weight: 700;
+}
+
+.day-dots {
+    display: flex;
+    gap: 3px;
+}
+
+.day-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.day-dot.booked {
+    background: #28745a;
+}
+
+.day-dot.canceled {
+    background: #a43d36;
+}
+
+/* KETERANGAN STATUS COACH */
+.coach-legend {
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 12px;
+}
+
+.booked-legend {
+    color: #28745a;
+}
+
+.canceled-legend {
+    color: #a43d36;
+}
+
+/* DAFTAR JADWAL COACH */
+.coach-day-list {
+    display: grid;
+    gap: 10px;
+}
+
+.coach-event {
+    border: 1px solid var(--line);
+    border-left: 5px solid #28745a;
+    border-radius: 10px;
+    padding: 12px;
+    background: #fbfcfa;
+}
+
+.coach-event.canceled {
+    border-left-color: #a43d36;
+    background: #fff8f7;
+}
+
+.coach-event strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.coach-status {
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 20px;
+    padding: 3px 8px;
+    display: inline-block;
+    margin-top: 5px;
+    background: #e7f4eb;
+    color: #24613e;
+}
+
+.coach-event.canceled .coach-status {
+    background: #fde9e7;
+    color: #a43d36;
+}
