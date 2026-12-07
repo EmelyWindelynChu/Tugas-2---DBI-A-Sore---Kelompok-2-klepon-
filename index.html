@@ -41,6 +41,12 @@
 
             <div class="auth-card">
                 <div class="tabs">
+                    <button class="active" id="customerRoleTab" onclick="selectRole('customer')">Pelanggan</button>
+                    <button id="adminRoleTab" onclick="selectRole('admin')">Admin</button>
+                    <button id="coachRoleTab" onclick="selectRole('coach')">Coach</button>
+                </div>
+
+                <div class="tabs">
                     <button class="active" id="loginTab" onclick="setAuthMode('login')">
                         Login
                     </button>
@@ -75,21 +81,6 @@
                     </button>
                 </form>
 
-                <div class="notice" style="margin-top:16px">
-                    Mode demo untuk mencoba peran berbeda. Data hanya disimpan di browser ini.
-                </div>
-
-                <div class="actions">
-                    <button class="secondary" onclick="demoLogin('customer')">
-                        Demo Pelanggan
-                    </button>
-                    <button class="secondary" onclick="demoLogin('admin')">
-                        Demo Admin
-                    </button>
-                    <button class="secondary" onclick="demoLogin('coach')">
-                        Demo Coach
-                    </button>
-                </div>
             </div>
         </section>
 
@@ -143,12 +134,6 @@
                     <div class="grid" id="courtCards"></div>
                 </div>
 
-                <div class="section">
-                    <div class="notice">
-                        Pembayaran pada prototype ini hanya simulasi.
-                        Tidak ada uang yang ditransfer dan tidak terhubung dengan payment gateway.
-                    </div>
-                </div>
             </div>
 
 
@@ -267,7 +252,7 @@
                                     </button>
 
                                     <button type="submit">
-                                        Lanjut ke Pembayaran
+                                        Konfirmasi Reservasi
                                     </button>
                                 </div>
                             </div>
@@ -289,50 +274,35 @@
                 <div class="section-head">
                     <div>
                         <div class="eyebrow">Langkah terakhir</div>
-                        <h2>Pembayaran (Simulasi)</h2>
-
-                        <p class="muted">
-                            Pilih metode pembayaran untuk menyelesaikan demo reservasi.
-                        </p>
+                        <h2>Pembayaran</h2>
+                        <p class="muted">Pilih metode pembayaran untuk menyelesaikan reservasi.</p>
                     </div>
                 </div>
 
                 <div class="layout">
-
                     <div class="card">
                         <h3>Metode pembayaran</h3>
-
                         <form id="paymentForm">
                             <div class="field">
-                                <label>Pilih metode</label>
-
+                                <label for="paymentMethod">Pilih metode</label>
                                 <select id="paymentMethod" required>
                                     <option value="QRIS">QRIS</option>
                                     <option value="Transfer Bank">Transfer Bank</option>
                                     <option value="E-Wallet">E-Wallet</option>
+                                    <option value="Bayar di Lokasi">Bayar di Lokasi</option>
                                 </select>
                             </div>
-
-                            <div class="notice">
-                                Ini hanya simulasi untuk kebutuhan demonstrasi.
-                                Tidak ada transaksi atau pembayaran nyata.
-                            </div>
-
+                            <p class="muted small">Pastikan metode pembayaran yang dipilih sudah sesuai sebelum melanjutkan.</p>
                             <div class="actions">
-                                <button type="submit">Konfirmasi Pembayaran Demo</button>
-
-                                <button class="secondary" onclick="showPage('booking')" type="button">
-                                    Kembali
-                                </button>
+                                <button type="submit">Konfirmasi Pembayaran</button>
+                                <button class="secondary" onclick="showPage('booking')" type="button">Kembali</button>
                             </div>
                         </form>
                     </div>
-
                     <div class="card">
                         <h3>Ringkasan pesanan</h3>
                         <div id="paymentSummary"></div>
                     </div>
-
                 </div>
             </div>
 
@@ -385,7 +355,7 @@
                         <h2>Dashboard Admin</h2>
 
                         <p class="muted">
-                            Pantau reservasi dan status pembayaran demo.
+                            Pantau reservasi, ketersediaan lapangan, dan data harga.
                         </p>
                     </div>
 
@@ -484,7 +454,7 @@
                         <h2>Jadwal Coach</h2>
 
                         <p class="muted">
-                            Lihat jadwal coaching yang tercatat pada demo.
+                            Lihat dan kelola jadwal coaching.
                         </p>
                     </div>
 
@@ -614,7 +584,7 @@
 
         <!-- FOOTER -->
         <div class="footer">
-            Padel Sport Center • Prototype demonstrasi • Data tersimpan lokal di browser
+            Padel Sport Center
         </div>
 
     </main>
