@@ -17,6 +17,7 @@ const DEFAULT_PACKAGES = [
 
 let currentUser = null;
 let authMode = 'login';
+let loginRole = 'customer';
 let pendingBooking = read('psc_pending_booking', null);
 let selectedBookingTimes = [];
 
@@ -132,6 +133,7 @@ function init() {
         renderBookingPicker();
     });
 
+    selectRole('customer');
     setAuthMode('login');
 }
 
@@ -277,40 +279,66 @@ function renderCourts() {
 
 // Login dan registrasi
 function setAuthMode(mode) {
+    if (loginRole !== 'customer' && mode === 'register') return;
+
     authMode = mode;
 
     document.getElementById('loginTab').classList.toggle('active', mode === 'login');
     document.getElementById('registerTab').classList.toggle('active', mode === 'register');
-
     document.getElementById('nameField').style.display = mode === 'register' ? 'block' : 'none';
 
     document.getElementById('authTitle').textContent =
-        mode === 'login' ? 'Selamat datang!' : 'Buat akun pelanggan';
+        mode === 'register' ? 'Buat akun pelanggan' :
+        loginRole === 'admin' ? 'Login Admin' :
+        loginRole === 'coach' ? 'Login Coach' : 'Selamat datang!';
 
     document.getElementById('authDesc').textContent =
-        mode === 'login'
-            ? 'Masuk ke akun untuk melanjutkan.'
-            : 'Daftar untuk mulai melakukan reservasi.';
+        mode === 'register' ? 'Daftar untuk mulai melakukan reservasi.' :
+        loginRole === 'admin' ? 'Masuk ke halaman pengelolaan Padel Sport Center.' :
+        loginRole === 'coach' ? 'Masuk untuk melihat jadwal coaching.' :
+        'Masuk ke akun untuk melanjutkan.';
 
     document.getElementById('authSubmit').textContent =
-        mode === 'login' ? 'Login' : 'Daftar akun';
+        mode === 'register' ? 'Daftar akun' : 'Login';
+
+    document.getElementById('registerTab').style.display =
+        loginRole === 'customer' ? '' : 'none';
+    document.getElementById('loginTab').style.display =
+        loginRole === 'customer' ? '' : 'none';
+}
+
+function selectRole(role) {
+    loginRole = role;
+    document.getElementById('customerRoleTab').classList.toggle('active', role === 'customer');
+    document.getElementById('adminRoleTab').classList.toggle('active', role === 'admin');
+    document.getElementById('coachRoleTab').classList.toggle('active', role === 'coach');
+
+    document.getElementById('authEmail').value = '';
+    document.getElementById('authPassword').value = '';
+    document.getElementById('authName').value = '';
+
+    setAuthMode('login');
 }
 
 function getUsers() {
-    return read('psc_users', [
+    const savedUsers = read('psc_users', []);
+    const customers = savedUsers.filter(user => user.role === 'customer');
+
+    return [
+        ...customers,
         {
-            name: 'Admin Demo',
-            email: 'admin@padel.demo',
-            password: 'admin123',
+            name: 'Administrator',
+            email: 'admin@padelsportcenter.com',
+            password: 'AdminPsc2026!',
             role: 'admin'
         },
         {
             name: 'Coach Adrian',
-            email: 'coach@padel.demo',
-            password: 'coach123',
+            email: 'coach@padelsportcenter.com',
+            password: 'CoachPsc2026!',
             role: 'coach'
         }
-    ]);
+    ];
 }
 
 function authSubmit(event) {
@@ -319,28 +347,24 @@ function authSubmit(event) {
     const email = document.getElementById('authEmail').value.trim().toLowerCase();
     const password = document.getElementById('authPassword').value;
     const name = document.getElementById('authName').value.trim();
-
-    let users = getUsers();
+    const users = getUsers();
 
     if (authMode === 'register') {
+        if (loginRole !== 'customer') return;
+
         if (!name) {
             alert('Isi nama lengkap terlebih dahulu.');
             return;
         }
 
-        if (users.some(user => user.email === email)) {
+        if (users.some(user => user.email.toLowerCase() === email)) {
             alert('Email sudah terdaftar.');
             return;
         }
 
-        users.push({
-            name,
-            email,
-            password,
-            role: 'customer'
-        });
-
-        write('psc_users', users);
+        const customers = read('psc_users', []).filter(user => user.role === 'customer');
+        customers.push({ name, email, password, role: 'customer' });
+        write('psc_users', customers);
 
         alert('Pendaftaran berhasil. Silakan login.');
         setAuthMode('login');
@@ -349,39 +373,18 @@ function authSubmit(event) {
 
     const user = users.find(item =>
         item.email.toLowerCase() === email &&
-        item.password === password
+        item.password === password &&
+        item.role === loginRole
     );
 
     if (!user) {
-        alert('Email atau password salah. Untuk mencoba, gunakan tombol Demo.');
+        alert('Email atau password tidak sesuai dengan jenis login yang dipilih.');
         return;
     }
 
     login(user);
 }
 
-
-// Login demo
-function demoLogin(role) {
-    const users = getUsers();
-    let user;
-
-    if (role === 'admin') {
-        user = users.find(item => item.role === 'admin') ||
-            { name: 'Admin Demo', email: 'admin@padel.demo', role: 'admin' };
-    } else if (role === 'coach') {
-        user = users.find(item => item.role === 'coach') ||
-            { name: 'Coach Adrian', email: 'coach@padel.demo', role: 'coach' };
-    } else {
-        user = {
-            name: 'Pelanggan Demo',
-            email: 'pelanggan@padel.demo',
-            role: 'customer'
-        };
-    }
-
-    login(user);
-}
 
 function login(user) {
     currentUser = user;
@@ -407,6 +410,7 @@ function logout() {
     document.getElementById('appView').classList.add('hidden');
     document.getElementById('authView').classList.remove('hidden');
     document.getElementById('topNav').classList.remove('hidden');
+    selectRole('customer');
 }
 
 function backToLogin() {
@@ -418,6 +422,9 @@ function backToLogin() {
 // Navigasi halaman
 function showPage(page) {
     if (!currentUser) return;
+    if (currentUser.role === 'admin' && page !== 'admin') return;
+    if (currentUser.role === 'coach' && page !== 'coach') return;
+    if (currentUser.role === 'customer' && ['admin', 'coach'].includes(page)) return;
 
     ['home', 'booking', 'payment', 'mybookings', 'admin', 'coach'].forEach(name => {
         document.getElementById('page-' + name).classList.toggle('hidden', name !== page);
@@ -429,10 +436,10 @@ function showPage(page) {
         renderBookingPicker();
     }
 
+    if (page === 'payment') renderPaymentSummary();
     if (page === 'mybookings') renderMyBookings();
     if (page === 'admin') renderAdmin();
     if (page === 'coach') renderCoach();
-    if (page === 'payment') renderPaymentSummary();
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -706,7 +713,7 @@ function submitBooking(event) {
         (coach ? coach.price * duration : 0) +
         (packageItem ? packageItem.price : 0);
 
-    const booking = {
+    pendingBooking = {
         id: 'PSC-' + Date.now(),
         userName: currentUser.name,
         userEmail: currentUser.email,
@@ -718,19 +725,10 @@ function submitBooking(event) {
         coachId: coach ? coach.id : '',
         coachName: coach ? coach.name : '-',
         packageName: packageItem ? packageItem.name : '-',
-        total,
-        paymentMethod: '',
-        paymentStatus: 'Belum dibayar',
-        status: 'Menunggu pembayaran'
+        total
     };
 
-    pendingBooking = booking;
     write('psc_pending_booking', pendingBooking);
-
-    const bookings = getBookings();
-    bookings.push(booking);
-    saveBookings(bookings);
-
     showPage('payment');
 }
 
@@ -744,36 +742,21 @@ function showBookingMsg(message, type) {
 
 // Pembayaran
 function renderPaymentSummary() {
+    const summary = document.getElementById('paymentSummary');
+
     if (!pendingBooking) {
-        pendingBooking = read('psc_pending_booking', null);
-    }
-
-    const booking = pendingBooking;
-
-    if (!booking) {
-        document.getElementById('paymentSummary').textContent =
-            'Belum ada reservasi yang menunggu pembayaran.';
+        summary.innerHTML = '<p class="muted">Belum ada reservasi yang dipilih.</p>';
         return;
     }
 
-    document.getElementById('paymentSummary').innerHTML = `
-        <p>
-            <span class="muted">Kode reservasi</span><br>
-            <strong>${esc(booking.id)}</strong>
-        </p>
-
-        <p>
-            ${esc(booking.courtName)}<br>
-            ${esc(booking.date)} • ${esc(booking.time)}
-            (${booking.duration} jam)
-        </p>
-
-        <p>
-            Coach: ${esc(booking.coachName)}<br>
-            Paket: ${esc(booking.packageName)}
-        </p>
-
-        <h2>${money(booking.total)}</h2>
+    summary.innerHTML = `
+        <p class="muted small">Kode reservasi</p>
+        <strong>${esc(pendingBooking.id)}</strong>
+        <p><strong>${esc(pendingBooking.courtName)}</strong><br>
+        ${esc(pendingBooking.date)} • ${esc(pendingBooking.time)} (${pendingBooking.duration} jam)</p>
+        <p>Coach: ${esc(pendingBooking.coachName)}<br>
+        Paket: ${esc(pendingBooking.packageName)}</p>
+        <h2>${money(pendingBooking.total)}</h2>
     `;
 }
 
@@ -781,42 +764,31 @@ function submitPayment(event) {
     event.preventDefault();
 
     if (!pendingBooking) {
-        alert('Tidak ada reservasi yang menunggu pembayaran. Silakan pilih jadwal terlebih dahulu.');
+        alert('Data reservasi tidak ditemukan. Silakan lakukan reservasi kembali.');
         showPage('booking');
         return;
     }
 
-    pendingBooking.paymentMethod = document.getElementById('paymentMethod').value;
-    pendingBooking.paymentStatus = 'Dibayar (simulasi)';
-    pendingBooking.status = 'Dikonfirmasi';
+    const method = document.getElementById('paymentMethod').value;
+    const booking = {
+        ...pendingBooking,
+        paymentMethod: method,
+        paymentStatus: method === 'Bayar di Lokasi' ? 'Dibayar di lokasi' : 'Menunggu pembayaran',
+        status: 'Dikonfirmasi'
+    };
 
     const bookings = getBookings();
-
-    const index = bookings.findIndex(item => item.id === pendingBooking.id);
-
-    if (index >= 0) {
-        bookings[index] = {
-            ...bookings[index],
-            ...pendingBooking
-        };
-    } else {
-        bookings.push(pendingBooking);
-    }
-
+    bookings.push(booking);
     saveBookings(bookings);
-
-    const code = pendingBooking.id;
 
     pendingBooking = null;
     write('psc_pending_booking', null);
     selectedBookingTimes = [];
 
-    alert(
-        'Pembayaran demo berhasil dicatat. Jadwal reservasi tersimpan. Tidak ada uang yang ditransfer. Kode reservasi: ' + code
-    );
-
+    alert('Reservasi berhasil dibuat. Kode reservasi: ' + booking.id);
     showPage('mybookings');
 }
+
 
 
 // Reservasi pelanggan
@@ -902,9 +874,9 @@ function renderAdmin() {
         </div>
 
         <div class="stat">
-            <span class="muted">Pembayaran simulasi</span>
+            <span class="muted">Belum dibayar</span>
             <strong>${all.filter(booking =>
-                booking.paymentStatus === 'Dibayar (simulasi)'
+                booking.paymentStatus === 'Belum dibayar'
             ).length}</strong>
         </div>
     `;
